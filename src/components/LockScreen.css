@@ -1,0 +1,574 @@
+/* ═══════════════════════════════════════════════════════════════
+   COUNTDOWN LOCK SCREEN — Premium Night Ambience Styles
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Root container ── */
+.ls-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  cursor: crosshair;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ── Night sky ── */
+.ls-sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 20%, #1e0a3c 0%, #0d0020 40%, #000510 100%);
+  animation: ls-sky-breathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes ls-sky-breathe {
+  0%   { background: radial-gradient(ellipse at 50% 20%, #1e0a3c 0%, #0d0020 40%, #000510 100%); }
+  100% { background: radial-gradient(ellipse at 50% 20%, #26083d 0%, #120025 40%, #020815 100%); }
+}
+
+/* ── Nebula blobs ── */
+.ls-nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: ls-nebula-drift 15s ease-in-out infinite alternate;
+}
+
+.ls-nebula-1 {
+  width: 500px; height: 300px;
+  background: radial-gradient(circle, rgba(120, 40, 200, 0.18) 0%, transparent 70%);
+  top: 5%; left: -10%;
+  animation-delay: 0s;
+}
+.ls-nebula-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  top: 30%; right: -5%;
+  animation-delay: -5s;
+}
+.ls-nebula-3 {
+  width: 600px; height: 250px;
+  background: radial-gradient(circle, rgba(60, 20, 120, 0.15) 0%, transparent 70%);
+  bottom: 10%; left: 20%;
+  animation-delay: -10s;
+}
+
+@keyframes ls-nebula-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(20px, -15px) scale(1.05); }
+}
+
+/* ── Stars ── */
+.ls-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255,255,255,0.8);
+  animation: ls-twinkle ease-in-out infinite alternate;
+}
+
+@keyframes ls-twinkle {
+  0%   { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1;   transform: scale(1.3); }
+}
+
+/* ── Shooting Stars ── */
+.ls-shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 60%, rgba(212,175,55,0.6) 100%);
+  border-radius: 2px;
+  animation: ls-shoot ease-in infinite;
+  transform-origin: right center;
+}
+
+@keyframes ls-shoot {
+  0%   { opacity: 0; transform: translateX(0) translateY(0) rotate(-35deg); }
+  10%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-400px) translateY(200px) rotate(-35deg); }
+}
+
+/* ── Fireflies ── */
+.ls-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ccff88 0%, #88ff44 50%, transparent 100%);
+  box-shadow: 0 0 8px #aaff55, 0 0 20px rgba(170,255,85,0.4);
+  animation: ls-firefly-glow ease-in-out infinite alternate, ls-firefly-drift ease-in-out infinite;
+}
+
+@keyframes ls-firefly-glow {
+  0%   { opacity: 0.1; transform: scale(0.5); }
+  50%  { opacity: 0.9; transform: scale(1.2); }
+  100% { opacity: 0.2; transform: scale(0.7); }
+}
+
+@keyframes ls-firefly-drift {
+  0%   { margin-left: 0; margin-top: 0; }
+  25%  { margin-left: 30px; margin-top: -20px; }
+  50%  { margin-left: 15px; margin-top: 25px; }
+  75%  { margin-left: -20px; margin-top: -10px; }
+  100% { margin-left: 0; margin-top: 0; }
+}
+
+/* ── Floating Hearts / Emojis ── */
+.ls-heart {
+  position: absolute;
+  bottom: -60px;
+  animation: ls-float-up linear infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255,100,150,0.5));
+}
+
+@keyframes ls-float-up {
+  0%   { bottom: -60px; opacity: 0; transform: translateX(0) rotate(0deg); }
+  10%  { opacity: 0.8; }
+  80%  { opacity: 0.6; }
+  100% { bottom: 110vh;  opacity: 0; transform: translateX(40px) rotate(20deg); }
+}
+
+/* ── Moon ── */
+.ls-moon {
+  position: absolute;
+  top: 5%;
+  right: 8%;
+  font-size: 4rem;
+  filter: drop-shadow(0 0 20px rgba(255,240,180,0.6));
+  animation: ls-moon-float 6s ease-in-out infinite alternate;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.ls-moon-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,240,180,0.12) 0%, transparent 70%);
+  animation: ls-moon-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes ls-moon-float {
+  0%   { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-12px) rotate(5deg); }
+}
+
+@keyframes ls-moon-pulse {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.3); }
+}
+
+/* ── Click sparkle burst ── */
+.ls-click-burst {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.ls-burst-particle {
+  position: absolute;
+  font-size: 1.1rem;
+  animation: ls-burst-out 1.2s ease-out forwards;
+  transform-origin: center;
+}
+
+@keyframes ls-burst-out {
+  0%   { opacity: 1; transform: rotate(var(--angle)) translateX(0) scale(0.5); }
+  60%  { opacity: 1; transform: rotate(var(--angle)) translateX(50px) scale(1.2); }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateX(80px) scale(0.3); }
+}
+
+/* ── Content Card ── */
+.ls-card {
+  position: relative;
+  z-index: 10;
+  max-width: 640px;
+  width: calc(100% - 32px);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 32px;
+  padding: clamp(24px, 5vh, 48px) clamp(20px, 5vw, 48px);
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 80px rgba(120, 40, 200, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  animation: ls-card-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes ls-card-glow {
+  0%   { box-shadow: 0 0 0 1px rgba(212,175,55,0.1), 0 20px 60px rgba(0,0,0,0.5), 0 0 60px rgba(120,40,200,0.1), inset 0 1px 0 rgba(255,255,255,0.08); }
+  100% { box-shadow: 0 0 0 1px rgba(212,175,55,0.2), 0 20px 60px rgba(0,0,0,0.5), 0 0 100px rgba(212,175,55,0.12), inset 0 1px 0 rgba(255,255,255,0.1); }
+}
+
+/* ── Lock icon ── */
+.ls-lock-icon {
+  font-size: clamp(2.2rem, 5vh, 3rem);
+  width: clamp(64px, 10vh, 80px);
+  height: clamp(64px, 10vh, 80px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(212,175,55,0.15) 0%, rgba(120,40,200,0.15) 100%);
+  border: 1.5px solid rgba(212,175,55,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto clamp(12px, 2vh, 20px);
+}
+
+/* ── Title ── */
+.ls-title {
+  font-size: clamp(1.4rem, 4vh, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: clamp(6px, 1.2vh, 10px);
+  line-height: 1.2;
+}
+
+/* ── Subtitle ── */
+.ls-subtitle {
+  font-size: clamp(0.78rem, 1.8vh, 0.95rem);
+  color: rgba(255,255,255,0.55);
+  margin-bottom: clamp(20px, 4vh, 32px);
+  letter-spacing: 0.3px;
+}
+
+.ls-date-highlight {
+  color: rgba(212, 175, 55, 0.9);
+  font-weight: 600;
+}
+
+/* ── Countdown Row ── */
+.ls-countdown-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 16px);
+  margin-bottom: clamp(16px, 3vh, 24px);
+}
+
+.ls-colon {
+  font-size: clamp(1.6rem, 4vh, 2.5rem);
+  font-weight: 700;
+  color: rgba(212,175,55,0.6);
+  line-height: 1;
+  margin-top: clamp(8px, 1.5vh, 14px);
+  animation: ls-colon-blink 1s step-end infinite;
+}
+
+@keyframes ls-colon-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* ── Flip unit ── */
+.ls-flip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: clamp(56px, 10vw, 80px);
+}
+
+.ls-flip-card {
+  background: linear-gradient(160deg, rgba(212,175,55,0.18) 0%, rgba(80,20,140,0.25) 100%);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 14px;
+  width: 100%;
+  padding: clamp(10px, 2vh, 16px) 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform 0.3s ease;
+}
+
+.ls-flip-card::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(0,0,0,0.3);
+}
+
+.ls-flipping {
+  animation: ls-card-flip 0.3s ease-in-out;
+}
+
+@keyframes ls-card-flip {
+  0%   { transform: rotateX(0deg); opacity: 1; }
+  50%  { transform: rotateX(-40deg); opacity: 0.5; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+.ls-digit {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vh, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(212,175,55,0.6), 0 2px 4px rgba(0,0,0,0.4);
+  letter-spacing: 2px;
+  display: block;
+  line-height: 1;
+}
+
+.ls-flip-label {
+  font-size: clamp(0.6rem, 1.4vh, 0.72rem);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(212,175,55,0.7);
+  font-weight: 600;
+}
+
+/* ── Progress bar (decorative shimmer) ── */
+.ls-progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  margin-bottom: clamp(14px, 2.5vh, 22px);
+  overflow: hidden;
+}
+
+.ls-progress-fill {
+  height: 100%;
+  width: 60%;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.7), transparent);
+  border-radius: 10px;
+  animation: ls-shimmer-slide 2.5s ease-in-out infinite;
+}
+
+@keyframes ls-shimmer-slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ── Hinglish quote area ── */
+.ls-quotes-area {
+  min-height: clamp(48px, 7vh, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(12px, 2vh, 18px);
+}
+
+.ls-hinglish-line {
+  font-size: clamp(0.82rem, 2vh, 1rem);
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+  font-style: italic;
+  max-width: 90%;
+  text-shadow: 0 0 20px rgba(212,175,55,0.2);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: clamp(8px, 1.5vh, 12px) clamp(14px, 2.5vw, 20px);
+  border-radius: 50px;
+}
+
+/* ── Sparkle row ── */
+.ls-sparkle-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(6px, 1.5vw, 12px);
+  margin-bottom: clamp(8px, 1.5vh, 12px);
+}
+
+/* ── Hint text ── */
+.ls-hint-text {
+  font-size: clamp(0.62rem, 1.4vh, 0.72rem);
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+
+/* ── Bottom ambient glow ── */
+.ls-bottom-glow {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(120,40,200,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(20px);
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DOOR OPENING ANIMATION STYLES
+═══════════════════════════════════════════════════════════════ */
+
+.door-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.door-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #0d0020 0%, #000000 100%);
+}
+
+/* ── Door Scene ── */
+.door-scene {
+  position: relative;
+  width: clamp(200px, 40vw, 320px);
+  height: clamp(300px, 60vh, 480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 0 40px rgba(212,175,55,0.4));
+}
+
+.door-frame {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  border: 4px solid #8a6a20;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  position: relative;
+  overflow: visible;
+  background: #1a0a0a;
+  box-shadow: 0 0 40px rgba(212,175,55,0.2), inset 0 0 30px rgba(0,0,0,0.6);
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
+/* ── Door panels ── */
+.door-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #3d2000 0%, #5c3300 30%, #2a1500 60%, #4a2800 100%);
+  border: 2px solid #7a5510;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: background 0.3s;
+}
+
+.door-left  { border-right: 1px solid rgba(212,175,55,0.3); transform-origin: left center; }
+.door-right { border-left:  1px solid rgba(212,175,55,0.3); transform-origin: right center; }
+
+.door-panel-detail {
+  position: absolute;
+  inset: 15%;
+  border: 2px solid rgba(212,175,55,0.25);
+  border-radius: 4px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* ── Door knobs ── */
+.door-knob {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F4E7B8, #D4AF37 50%, #8a6010 100%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5), 0 0 8px rgba(212,175,55,0.4);
+  transform: translateY(-50%);
+}
+.door-knob-right { right: 10px; }
+.door-knob-left  { left:  10px; }
+
+/* ── Light burst ── */
+.door-light-burst {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,255,220,0.95) 0%, rgba(212,175,55,0.6) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── Door step ── */
+.door-step {
+  width: 110%;
+  height: 20px;
+  background: linear-gradient(90deg, #3d2000, #5c3300, #3d2000);
+  border-radius: 0 0 4px 4px;
+  border: 3px solid #7a5510;
+  border-top: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* ── Burst particles ── */
+.door-burst-particle {
+  position: absolute;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  pointer-events: none;
+}
+
+/* ── Reveal message ── */
+.door-reveal-msg {
+  position: relative;
+  text-align: center;
+  padding: clamp(24px, 5vh, 48px) clamp(24px, 5vw, 48px);
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 28px;
+  max-width: min(480px, 90vw);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 60px rgba(212,175,55,0.1);
+}
+
+.door-reveal-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: door-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes door-pulse {
+  0%   { transform: scale(0.9); opacity: 0.5; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+.door-reveal-icon {
+  font-size: clamp(2rem, 5vh, 3rem);
+  display: block;
+  margin-bottom: 10px;
+  animation: door-icon-bounce 0.6s ease-out;
+}
+
+@keyframes door-icon-bounce {
+  0%   { transform: scale(0) rotate(-20deg); }
+  70%  { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.door-reveal-title {
+  font-size: clamp(1.5rem, 4vh, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.door-reveal-sub {
+  font-size: clamp(0.85rem, 2vh, 1rem);
+  color: rgba(255,255,255,0.65);
+  font-style: italic;
+}
+
+/* ── Vignette overlay ── */
+.door-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}

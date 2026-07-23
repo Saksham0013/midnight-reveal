@@ -1,0 +1,294 @@
+/* Modern Luxury Design System for Surprise App */
+:root {
+  --bg-gradient: linear-gradient(135deg, #FAF4F6 0%, #F5E8ED 35%, #EFE3F2 70%, #FDF8F5 100%);
+  --color-blush: #F5E3E7;
+  --color-blush-dark: #E8BFCA;
+  --color-lavender: #E6DCF5;
+  --color-cream: #FAF8F5;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F4E7B8;
+  --color-gold-dark: #B58F24;
+  --color-text-main: #332735;
+  --color-text-muted: #6C5B72;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 16px 40px -10px rgba(180, 140, 160, 0.18), 0 0 20px rgba(212, 175, 55, 0.1);
+  --glass-card-hover: rgba(255, 255, 255, 0.82);
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Cinzel', serif;
+  --font-script: 'Great Vibes', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: var(--bg-gradient);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(245, 227, 231, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush-dark);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(185, 130, 160, 0.25), 0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+/* Shimmer Gold Text */
+.gold-shimmer {
+  background: linear-gradient(120deg, #A8811E 0%, #D4AF37 25%, #FFF4D2 50%, #D4AF37 75%, #A8811E 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Typography styles */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Custom Buttons */
+.btn-luxe {
+  background: linear-gradient(135deg, #D4AF37 0%, #E6C687 50%, #C59B27 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+}
+
+.btn-luxe:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 32px rgba(212, 175, 55, 0.45), 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.btn-luxe:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  color: var(--color-text-main);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  background: #FFFFFF;
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Candle Flame CSS Animations */
+.flame {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 32px;
+  background: linear-gradient(to bottom, #FFF7D1 0%, #FFB703 40%, #FB8500 75%, rgba(255, 183, 3, 0) 100%);
+  border-radius: 50% 50% 35% 35%;
+  box-shadow: 0 0 20px #FFB703, 0 0 40px #FB8500, 0 0 60px rgba(255, 183, 3, 0.6);
+  animation: flicker 1.2s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+
+.flame-inner {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 16px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #FFFFFF;
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+  25% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+  50% { transform: translateX(-50%) scale(0.95) rotate(-1deg); }
+  75% { transform: translateX(-50%) scale(1.05) rotate(3deg); }
+  100% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+}
+
+/* Smoke puff animation when candle blows out */
+.smoke {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: rgba(200, 200, 200, 0.6);
+  border-radius: 50%;
+  animation: riseSmoke 1.5s forwards ease-out;
+}
+
+@keyframes riseSmoke {
+  0% {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(3.5) translateY(-60px);
+    filter: blur(4px);
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Pulse glow animation */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.5); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s infinite;
+}
+
+/* Typewriter blink cursor */
+.typing-cursor::after {
+  content: '|';
+  display: inline-block;
+  animation: blink 0.8s infinite;
+  color: var(--color-gold);
+  margin-left: 2px;
+  font-weight: 700;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Container limits */
+.app-container {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.stage-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.particles-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
