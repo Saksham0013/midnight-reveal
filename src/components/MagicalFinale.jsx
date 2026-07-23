@@ -134,7 +134,7 @@ export default function MagicalFinale({ onReplay }) {
         {/* Footer Credit Tag */}
         <div style={{ marginTop: 'clamp(20px, 4vh, 40px)', paddingTop: 'clamp(12px, 2.5vh, 20px)', borderTop: '1px solid rgba(212, 175, 55, 0.2)', width: '100%' }}>
           <p style={{ fontSize: 'clamp(0.7rem, 1.5vh, 0.8rem)', color: 'var(--color-gold-dark)', fontWeight: 600 }}>
-            Made with endless love & sparkles for Sakshi ✨
+            Made with endless love & sparkles for Santushti✨
           </p>
         </div>
       </div>
