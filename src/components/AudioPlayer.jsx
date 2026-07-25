@@ -80,6 +80,29 @@ export default function AudioPlayer({ isAudioStarted, setIsAudioStarted }) {
     return () => document.removeEventListener('pointerdown', handleClickAway);
   }, []);
 
+  // Duck / restore BG music when birthday song plays
+  useEffect(() => {
+    const handlePause = () => {
+      const audio = audioRef.current;
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+    };
+    const handleResume = () => {
+      const audio = audioRef.current;
+      if (audio && playbackIntentRef.current) {
+        audio.play().catch(() => {});
+      }
+    };
+
+    document.addEventListener('bgmusic:pause', handlePause);
+    document.addEventListener('bgmusic:resume', handleResume);
+    return () => {
+      document.removeEventListener('bgmusic:pause', handlePause);
+      document.removeEventListener('bgmusic:resume', handleResume);
+    };
+  }, []);
+
   const togglePlay = async () => {
     const audio = audioRef.current;
     if (!audio) return;

@@ -11,8 +11,8 @@ import PageContainer from './PageContainer';
  */
 export default function PhotoGallery({ onProceed }) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [loopCount, setLoopCount]       = useState(0);  // increments each full loop
-  const [hasLooped, setHasLooped]       = useState(false); // true after first full cycle
+  const [loopCount, setLoopCount] = useState(0);  // increments each full loop
+  const [hasLooped, setHasLooped] = useState(false); // true after first full cycle
   const timerRef = useRef(null);
 
   const slides = SURPRISE_CONFIG.gallery;

@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Gift, X, CheckCircle2 } from 'lucide-react';
 import GiftLetter from './gifts/GiftLetter';
+import GiftBirthdaySong from './gifts/GiftBirthdaySong';
 import GiftInteractive from './gifts/GiftInteractive';
+import GiftVideo from './gifts/GiftVideo';
 import PageContainer from './PageContainer';
 
 /**
@@ -22,12 +24,28 @@ export default function GiftBoxes({ onProceed }) {
       color: 'linear-gradient(135deg, #F5E3E7, #FAF8F5)',
     },
     {
+      id: 2,
+      title: 'Birthday Song',
+      subtitle: 'Upload Your Song',
+      icon: '🎵',
+      component: <GiftBirthdaySong />,
+      color: 'linear-gradient(135deg, #FFF4D2, #FCEABB)',
+    },
+    {
       id: 4,
       title: 'Interactive Hub',
       subtitle: 'Certificate & Games',
       icon: '🎮',
       component: <GiftInteractive />,
       color: 'linear-gradient(135deg, #E8BFCA, #E6DCF5)',
+    },
+    {
+      id: 5,
+      title: 'Video Message',
+      subtitle: 'Play & Download',
+      icon: '🎬',
+      component: <GiftVideo />,
+      color: 'linear-gradient(135deg, #D4F0FB, #E8F7FF)',
     },
   ];
 
@@ -62,11 +80,11 @@ export default function GiftBoxes({ onProceed }) {
           Tap on each box to unwrap a unique surprise prepared just for you!
         </p>
 
-        {/* 2 Animated Gift Boxes Grid */}
+        {/* 4 Animated Gift Boxes Grid */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(110px, 25vw, 160px), 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(100px, 18vw, 145px), 1fr))',
             gap: 'clamp(10px, 2vw, 20px)',
             marginBottom: 'clamp(16px, 3.5vh, 36px)',
           }}
@@ -181,7 +199,7 @@ export default function GiftBoxes({ onProceed }) {
         {/* Progress & CTA */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(10px, 2vh, 16px)' }}>
           <p style={{ fontSize: 'clamp(0.8rem, 1.8vh, 0.9rem)', color: 'var(--color-text-muted)', fontWeight: 600 }}>
-            Unwrapped: {openedGiftsSet.size} / 2 Gifts ✨
+            Unwrapped: {openedGiftsSet.size} / 4 Gifts ✨
           </p>
 
           <button className="btn-luxe pulse-glow" onClick={onProceed} style={{ padding: 'clamp(10px, 1.8vh, 14px) clamp(24px, 4vw, 32px)', fontSize: 'clamp(0.8rem, 2vh, 0.88rem)' }}>
@@ -208,9 +226,11 @@ export default function GiftBoxes({ onProceed }) {
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
               display: 'flex',
-              alignItems: 'center',
+              alignItems: 'flex-start',
               justifyContent: 'center',
-              padding: 'clamp(10px, 3vh, 20px)',
+              padding: 'clamp(12px, 4vw, 24px)',
+              paddingTop: 'clamp(16px, 5vh, 40px)',
+              overflowY: 'auto',
             }}
           >
             <motion.div
@@ -220,12 +240,12 @@ export default function GiftBoxes({ onProceed }) {
               className="glass-panel"
               style={{
                 width: '100%',
-                maxWidth: '650px',
-                padding: 'clamp(20px, 4vh, 36px) clamp(16px, 3vw, 28px)',
+                maxWidth: '600px',
+                padding: 'clamp(48px, 6vh, 56px) clamp(14px, 3vw, 26px) clamp(20px, 4vh, 32px)',
                 position: 'relative',
-                maxHeight: '90vh',
-                overflow: 'hidden',
+                overflow: 'visible',
                 background: '#FAF8F5',
+                marginBottom: 'clamp(12px, 3vh, 24px)',
               }}
             >
               {/* Close Modal Button */}
