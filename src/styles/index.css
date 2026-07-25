@@ -292,3 +292,15 @@ body {
   z-index: 0;
   pointer-events: none;
 }
+
+/* Gift Boxes Grid Responsive Layout: 2 boxes per row on mobile */
+.gift-boxes-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 600px) {
+  .gift-boxes-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
+

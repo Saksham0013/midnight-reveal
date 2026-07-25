@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Mic, MicOff, Wind, ArrowRight } from 'lucide-react';
-import { useMicBlowDetector } from '../hooks/useMicBlowDetector';
+import { Wind, ArrowRight } from 'lucide-react';
 import PageContainer from './PageContainer';
 
 /**
- * 3D CSS Birthday Cake Component with Web Audio API Mic Blow Detection
+ * 3D CSS Birthday Cake Component
  */
 export default function BirthdayCake({ onProceed }) {
   const [candlesLit, setCandlesLit] = useState(true);
@@ -49,17 +48,6 @@ export default function BirthdayCake({ onProceed }) {
     setTimeout(() => setShowSmoke(false), 2000);
   };
 
-  const { isListening, micPermissionDenied, blowIntensity, startListening } =
-    useMicBlowDetector({
-      onBlowExtinguish: handleExtinguish,
-      isEnabled: candlesLit,
-    });
-
-  useEffect(() => {
-    // Attempt auto starting mic listener
-    startListening();
-  }, [startListening]);
-
   return (
     <PageContainer
       initial={{ opacity: 0, scale: 0.9 }}
@@ -87,7 +75,7 @@ export default function BirthdayCake({ onProceed }) {
         <p style={{ fontSize: 'clamp(0.8rem, 2vh, 0.95rem)', color: 'var(--color-text-muted)', marginBottom: 'clamp(16px, 3vh, 36px)' }}>
           {wishMade
             ? 'The candles are blown, magic is in the air...'
-            : 'Blow softly into your microphone 🎤 or tap the blow button below!'}
+            : 'Tap the blow button below to make a wish! 🎂'}
         </p>
 
         {/* 3D Realistic Layered Birthday Cake wrapper with scale mapping */}
@@ -257,74 +245,12 @@ export default function BirthdayCake({ onProceed }) {
           />
         </div>
 
-        {/* Mic Listener Visualizer & Controls */}
+        {/* Blow Candles Button */}
         {candlesLit && (
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 'clamp(10px, 2vh, 16px)',
-              width: '100%',
-              maxWidth: '360px',
-            }}
-          >
-            {/* Mic Indicator */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: 'rgba(255, 255, 255, 0.7)',
-                padding: 'clamp(6px, 1.2vh, 8px) clamp(12px, 2.5vw, 18px)',
-                borderRadius: '30px',
-                fontSize: 'clamp(0.75rem, 1.8vh, 0.85rem)',
-                border: '1px solid rgba(212, 175, 55, 0.3)',
-              }}
-            >
-              {isListening ? (
-                <>
-                  <Mic style={{ width: 'clamp(14px, 1.8vh, 16px)', height: 'clamp(14px, 1.8vh, 16px)' }} color="var(--color-gold-dark)" className="pulse-glow" />
-                  <span style={{ color: 'var(--color-text-main)', fontWeight: 500 }}>
-                    Listening for your blow...
-                  </span>
-                </>
-              ) : (
-                <>
-                  <MicOff style={{ width: 'clamp(14px, 1.8vh, 16px)', height: 'clamp(14px, 1.8vh, 16px)' }} color="var(--color-text-muted)" />
-                  <span style={{ color: 'var(--color-text-muted)' }}>Mic optional</span>
-                </>
-              )}
-            </div>
-
-            {/* Mic Level Bar if listening */}
-            {isListening && (
-              <div
-                style={{
-                  width: '100%',
-                  height: 'clamp(6px, 1vh, 8px)',
-                  background: 'rgba(0,0,0,0.06)',
-                  borderRadius: '10px',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    width: `${blowIntensity}%`,
-                    height: '100%',
-                    background: 'linear-gradient(90deg, #D4AF37, #FFB703)',
-                    transition: 'width 0.1s ease',
-                  }}
-                />
-              </div>
-            )}
-
-            {/* Manual Blow / Extinguish Button */}
-            <button className="btn-secondary" onClick={handleExtinguish} style={{ padding: 'clamp(8px, 1.8vh, 12px) clamp(16px, 4vw, 24px)', fontSize: 'clamp(0.8rem, 2vh, 0.9rem)' }}>
-              <Wind style={{ width: 'clamp(16px, 1.8vh, 18px)', height: 'clamp(16px, 1.8vh, 18px)' }} color="var(--color-gold-dark)" />
-              Tap to Blow Candles 💨
-            </button>
-          </div>
+          <button className="btn-secondary" onClick={handleExtinguish} style={{ padding: 'clamp(8px, 1.8vh, 12px) clamp(16px, 4vw, 24px)', fontSize: 'clamp(0.8rem, 2vh, 0.9rem)' }}>
+            <Wind style={{ width: 'clamp(16px, 1.8vh, 18px)', height: 'clamp(16px, 1.8vh, 18px)' }} color="var(--color-gold-dark)" />
+            Tap to Blow Candles 💨
+          </button>
         )}
 
         {/* Wish Granted CTA */}

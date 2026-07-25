@@ -82,9 +82,9 @@ export default function GiftBoxes({ onProceed }) {
 
         {/* 4 Animated Gift Boxes Grid */}
         <div
+          className="gift-boxes-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(100px, 18vw, 145px), 1fr))',
             gap: 'clamp(10px, 2vw, 20px)',
             marginBottom: 'clamp(16px, 3.5vh, 36px)',
           }}
