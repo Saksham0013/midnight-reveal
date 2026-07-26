@@ -4,8 +4,8 @@ import DoorOpenAnimation from './DoorOpenAnimation';
 import './LockScreen.css';
 
 /* ─── Target unlock date: 19 August 2026, 12:00 AM IST ─── */
-const UNLOCK_DATE = new Date('2026-07-23T08:17:00+05:30');
-// const UNLOCK_DATE = new Date('2026-08-19T00:00:00+05:30');
+// const UNLOCK_DATE = new Date('2026-07-23T08:17:00+05:30');
+const UNLOCK_DATE = new Date('2026-08-19T00:00:00+05:30');
 
 /* ─── Romantic / Flirty / Funny Hinglish Lines ─── */
 const HINGLISH_LINES = [
