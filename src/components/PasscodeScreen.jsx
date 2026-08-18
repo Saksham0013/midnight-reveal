@@ -43,10 +43,10 @@ export default function PasscodeScreen({ onUnlock }) {
 
   return (
     <PageContainer
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 1.05 }}
-      transition={{ duration: 0.6 }}
+      initial={{ opacity: 0, scale: 0.4, z: -500, rotateY: -25, filter: 'blur(14px)' }}
+      animate={{ opacity: 1, scale: 1, z: 0, rotateY: 0, filter: 'blur(0px)' }}
+      exit={{ opacity: 0, scale: 1.3, z: 300, rotateY: 20, filter: 'blur(12px)' }}
+      transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
     >
       <div
         className="glass-panel"

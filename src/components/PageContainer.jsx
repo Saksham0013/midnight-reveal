@@ -23,6 +23,7 @@ export default function PageContainer({ children, className = '', style = {}, ..
         position: 'relative',
         zIndex: 10,
         overflow: 'hidden',
+        transformStyle: 'preserve-3d',
         ...style
       }}
       {...motionProps}

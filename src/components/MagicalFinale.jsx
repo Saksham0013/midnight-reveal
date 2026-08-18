@@ -48,10 +48,10 @@ export default function MagicalFinale({ onReplay }) {
 
   return (
     <PageContainer
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8 }}
+      initial={{ opacity: 0, scale: 0.35, filter: 'blur(25px) brightness(2)', rotate: -4 }}
+      animate={{ opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)', rotate: 0 }}
+      exit={{ opacity: 0, scale: 1.3, filter: 'blur(16px)' }}
+      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
     >
       <div
         className="glass-panel"

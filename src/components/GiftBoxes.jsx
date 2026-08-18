@@ -58,10 +58,10 @@ export default function GiftBoxes({ onProceed }) {
 
   return (
     <PageContainer
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 1.05 }}
-      transition={{ duration: 0.7 }}
+      initial={{ opacity: 0, scale: 0.45, rotateY: -35, y: 70, filter: 'blur(14px)' }}
+      animate={{ opacity: 1, scale: 1, rotateY: 0, y: 0, filter: 'blur(0px)' }}
+      exit={{ opacity: 0, scale: 0.8, rotateY: 35, y: -60, filter: 'blur(10px)' }}
+      transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
     >
       <div
         className="glass-panel"

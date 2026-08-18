@@ -10,10 +10,10 @@ import PageContainer from './PageContainer';
 export default function CinematicIntro({ onProceed }) {
   return (
     <PageContainer
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+      initial={{ opacity: 0, scale: 1.35, filter: 'blur(20px) brightness(1.8)', y: 40 }}
+      animate={{ opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)', y: 0 }}
+      exit={{ opacity: 0, scale: 0.85, filter: 'blur(12px) brightness(0.6)', y: -40 }}
+      transition={{ duration: 1.15, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
       <div
         className="glass-panel"

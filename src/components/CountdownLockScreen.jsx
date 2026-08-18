@@ -4,8 +4,8 @@ import DoorOpenAnimation from './DoorOpenAnimation';
 import './LockScreen.css';
 
 /* ─── Target unlock date: 19 August 2026, 12:00 AM IST ─── */
-// const UNLOCK_DATE = new Date('2026-07-23T08:17:00+05:30');
-const UNLOCK_DATE = new Date('2026-08-19T00:00:00+05:30');
+const UNLOCK_DATE = new Date('2026-07-28T15:13:00+05:30');
+// const UNLOCK_DATE = new Date('2026-08-19T00:00:00+05:30');
 
 /* ─── Romantic / Flirty / Funny Hinglish Lines ─── */
 const HINGLISH_LINES = [
@@ -166,7 +166,14 @@ export default function CountdownLockScreen({ onUnlock }) {
   }
 
   return (
-    <div className="ls-root" onClick={addSparkle}>
+    <motion.div
+      className="ls-root"
+      onClick={addSparkle}
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 1.15, filter: 'blur(12px)' }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+    >
 
       {/* ── Night sky gradient ── */}
       <div className="ls-sky" />
@@ -350,6 +357,6 @@ export default function CountdownLockScreen({ onUnlock }) {
 
       {/* Ambient bottom glow */}
       <div className="ls-bottom-glow" />
-    </div>
+    </motion.div>
   );
 }

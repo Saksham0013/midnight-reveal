@@ -50,10 +50,10 @@ export default function BirthdayCake({ onProceed }) {
 
   return (
     <PageContainer
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.7 }}
+      initial={{ opacity: 0, scale: 0.65, rotateX: 35, y: 120, filter: 'blur(12px)' }}
+      animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0, filter: 'blur(0px)' }}
+      exit={{ opacity: 0, scale: 1.25, rotateX: -20, y: -80, filter: 'blur(10px)' }}
+      transition={{ duration: 1.05, ease: [0.34, 1.3, 0.64, 1] }}
     >
       <div
         className="glass-panel"
