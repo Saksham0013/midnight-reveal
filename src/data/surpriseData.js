@@ -1,11 +1,15 @@
 // Customizable Data File for Surprise Web App
 
 export const SURPRISE_CONFIG = {
+  // Target unlock date: 13 September 2026, 12:00 AM IST
+  unlockDate: "2026-09-13T00:00:00+05:30",
+  unlockDateDisplay: "13 September 2026 · Midnight",
+
   // Passcode settings
-  passcode: "1908",
+  passcode: "1309",
   passcodeHint: "Hint: Try with your birthday date and month 🎂",
-  recipientName: "Santushti",
-  senderName: "Your Best Friend",
+  recipientName: "Priyanka",
+  senderName: "Your Lover",
 
   // Background Music tracks (using high quality public royalty-free acoustic & ambient tracks)
   bgMusicTracks: [
@@ -26,28 +30,19 @@ export const SURPRISE_CONFIG = {
   introTitle: "Happy Birthday & Secret Surprise ✨",
   introSubtext: "Turn up your sound, take a deep breath, and get ready for a magical ride made just for you.",
 
-  // Friendship Letter
+  // Letter
   letter: {
     title: "A Heartfelt Note for You ❤️",
     subtitle: "Note for you",
-    content: `Dear Santushti ❤️,
+    content: `Dear Priyanka,
 
-Tum meri life ki sabse pyaari aur special dost ho! Safe to say, real life me tum jaisa koi nahi hai. 💖
+Happy Birthday to my little baby! ❤️ I hope this birthday brings lots of happiness, love, and beautiful moments into your life. You deserve all the happiness in the world.
 
-Aur haan, ek zaroori baat...
-Thoda mere pe dhyan diya karo! 🙈
-Late reply bilkul mat diya karo! ⌚
-Har chiz pe kuch bhi mat bola karo! 😂
-Aur sabse zaroori baat... apne aap ko ye mat bola karo ki main khubsurat nahi hu — kyunki tum sabse zyada pyaari aur khoobsurat ho! ✨👑
+I know things between us have changed, and I also know I made a lot of mistakes. But I’ve realized my mistakes now, and I genuinely want to correct them. I still care about you so much.
 
-From endless chats to laughing over the silly little things, our friendship is something I hold closest to my heart.
+I love you so much, even after the breakup. If possible, please give me one chance on your birthday to make things right. ❤️
 
-Aaj ke din, I wish you endless laughter, glowing health, big victories, and all the happiness in the entire galaxy! May your smile never fade.
-
-Always here for you, no matter what.
-With all my love and endless sparkles ✨,
-
-— Your Forever Friend ❤️`
+Happy Birthday once again. Take care always. ❤️`
   },
 
   // Memory Timeline
@@ -85,27 +80,27 @@ With all my love and endless sparkles ✨,
   gallery: [
     {
       id: 1,
-      url: "/photos/photo1.jpeg",
+      url: "/photos/photo7.jpg",
     },
     {
       id: 2,
-      url: "/photos/photo2.jpeg",
+      url: "/photos/photo8.jpg",
     },
     {
       id: 3,
-      url: "/photos/photo3.jpeg",
+      url: "/photos/photo9.jpg",
     },
     {
       id: 4,
-      url: "/photos/photo4.jpeg",
+      url: "/photos/photo10.jpg",
     },
     {
       id: 5,
-      url: "/photos/photo5.jpeg",
+      url: "/photos/photo11.jpg",
     },
     {
       id: 6,
-      url: "/photos/photo6.jpeg",
+      url: "/photos/photo12.jpg",
     },
   ],
 
@@ -126,7 +121,7 @@ With all my love and endless sparkles ✨,
     "You remember the little things that matter most 🌸",
     "You are incredibly strong and inspire everyone around you 💪",
     "You make every simple conversation feel like an adventure 🚀",
-    "Your loyalty is unmatched — a true best friend 👑",
+    "Your loyalty is unmatched — a true lover 👑",
     "You have an amazing sense of humor and style ✨",
     "You celebrate my victories like they are your own 🥂",
     "Simply because life is 1000x better with you in it! 💖"
@@ -137,7 +132,7 @@ With all my love and endless sparkles ✨,
     "Late Night Gossip Pass 🌙",
     "Coffee Date on Me ☕",
     "Lifetime Secret Keeper 🔒",
-    "Forever Best Friend 💖",
+    "Forever Lover 💖",
     "Treat Yourself Coupon 🎁",
     "No-Arguments Day Pass 👑",
     "Always Here For You 🤗"
@@ -154,12 +149,12 @@ With all my love and endless sparkles ✨,
 
   // Certificate Details
   certificate: {
-    title: "Official Friendship Certificate",
+    title: "Official Love Certificate",
     subtitle: "This certifies that",
-    awardee: "Santushti",
-    reason: "is officially declared the Best Friend Forever, possessing unmatched kindness, maximum patience, and endless loyalty.",
-    issuedBy: "Your Best Friend",
-    sealText: "OFFICIAL SEAL OF BESTIES"
+    awardee: "Priyanka",
+    reason: "is officially declared the Best Lover Forever, possessing unmatched kindness, maximum patience, and endless love.",
+    issuedBy: "Your Lover",
+    sealText: "OFFICIAL SEAL OF LOVE"
   },
 
   // Finale Page Message

@@ -171,7 +171,7 @@ function CertificateTab() {
     // 10. Trigger Download
     const dataUrl = canvas.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = 'Certificate_of_Friendship.png';
+    link.download = 'Certificate_of_Love.png';
     link.href = dataUrl;
     link.click();
   };
@@ -284,7 +284,7 @@ function LuckyWheelTab() {
         Spin The Lucky Wheel! 🎡
       </h3>
       <p style={{ fontSize: 'clamp(0.75rem, 1.8vh, 0.85rem)', color: 'var(--color-text-muted)', marginBottom: 'clamp(12px, 2.5vh, 20px)' }}>
-        Spin to reveal your special friendship coupon or surprise note
+        Spin to reveal your special love coupon or surprise note
       </p>
 
       {/* Wheel Visual */}

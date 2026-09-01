@@ -9,6 +9,10 @@ import { Download, Film } from 'lucide-react';
 const VIDEO_SRC = '/video.mp4';
 const VIDEO_FILE_NAME = 'special-video-gift.mp4';
 
+// Background-music helpers
+const bgPause = () => document.dispatchEvent(new Event('bgmusic:pause'));
+const bgResume = () => document.dispatchEvent(new Event('bgmusic:resume'));
+
 export default function GiftVideo() {
   const videoRef = useRef(null);
 
@@ -84,7 +88,10 @@ export default function GiftVideo() {
             src={VIDEO_SRC}
             controls
             playsInline
-            preload="metadata"
+            preload="auto"
+            onPlay={bgPause}
+            onPause={bgResume}
+            onEnded={bgResume}
             style={{
               width: '100%',
               height: '100%',

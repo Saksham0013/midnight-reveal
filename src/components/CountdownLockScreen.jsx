@@ -3,9 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import DoorOpenAnimation from './DoorOpenAnimation';
 import './LockScreen.css';
 
-/* ─── Target unlock date: 19 August 2026, 12:00 AM IST ─── */
-// const UNLOCK_DATE = new Date('2026-07-28T15:13:00+05:30');
-const UNLOCK_DATE = new Date('2026-08-19T00:00:00+05:30');
+/* ─── Target unlock date: 13 September 2026, 12:00 AM IST ─── */
+const UNLOCK_DATE = new Date('2026-09-13T00:00:00+05:30');
 
 /* ─── Romantic / Flirty / Funny Hinglish Lines ─── */
 const HINGLISH_LINES = [
@@ -125,20 +124,24 @@ export default function CountdownLockScreen({ onUnlock }) {
 
   /* ── countdown tick ── */
   useEffect(() => {
-    if (timeLeft.done) {
+    const tl = getTimeLeft();
+    setTimeLeft(tl);
+    if (tl.done) {
       setShowDoor(true);
       return;
     }
+    setShowDoor(false);
+
     const id = setInterval(() => {
-      const tl = getTimeLeft();
-      setTimeLeft(tl);
-      if (tl.done) {
+      const current = getTimeLeft();
+      setTimeLeft(current);
+      if (current.done) {
         clearInterval(id);
         setTimeout(() => setShowDoor(true), 500);
       }
     }, 1000);
     return () => clearInterval(id);
-  }, []); // eslint-disable-line
+  }, []);
 
   /* ── rotate Hinglish lines ── */
   useEffect(() => {
@@ -296,7 +299,7 @@ export default function CountdownLockScreen({ onUnlock }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
         >
-          Unlocks on <span className="ls-date-highlight">19 August 2026 · Midnight</span>
+          Unlocks on <span className="ls-date-highlight">13 September 2026 · Midnight</span>
         </motion.p>
 
         {/* Countdown Digits */}

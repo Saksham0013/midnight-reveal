@@ -19,7 +19,7 @@ export default function GiftTimeline() {
           Our Memory Timeline 📖
         </h3>
         <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
-          A golden walk through our favorite friendship milestones
+          A golden walk through our favorite love milestones
         </p>
       </div>
 

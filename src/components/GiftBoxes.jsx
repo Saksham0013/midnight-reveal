@@ -20,7 +20,6 @@ export default function GiftBoxes({ onProceed }) {
       title: 'Heartfelt Letter',
       subtitle: 'SurpriseNote',
       icon: '💌',
-      component: <GiftLetter />,
       color: 'linear-gradient(135deg, #F5E3E7, #FAF8F5)',
     },
     {
@@ -28,7 +27,6 @@ export default function GiftBoxes({ onProceed }) {
       title: 'Birthday Song',
       subtitle: 'Upload Your Song',
       icon: '🎵',
-      component: <GiftBirthdaySong />,
       color: 'linear-gradient(135deg, #FFF4D2, #FCEABB)',
     },
     {
@@ -36,7 +34,6 @@ export default function GiftBoxes({ onProceed }) {
       title: 'Interactive Hub',
       subtitle: 'Certificate & Games',
       icon: '🎮',
-      component: <GiftInteractive />,
       color: 'linear-gradient(135deg, #E8BFCA, #E6DCF5)',
     },
     {
@@ -44,7 +41,6 @@ export default function GiftBoxes({ onProceed }) {
       title: 'Video Message',
       subtitle: 'Play & Download',
       icon: '🎬',
-      component: <GiftVideo />,
       color: 'linear-gradient(135deg, #D4F0FB, #E8F7FF)',
     },
   ];
@@ -272,7 +268,10 @@ export default function GiftBoxes({ onProceed }) {
               </button>
 
               {/* Render Selected Gift Component */}
-              {activeGiftObj.component}
+              {openedGiftId === 1 && <GiftLetter />}
+              {openedGiftId === 2 && <GiftBirthdaySong />}
+              {openedGiftId === 4 && <GiftInteractive />}
+              {openedGiftId === 5 && <GiftVideo />}
             </motion.div>
           </motion.div>
         )}
