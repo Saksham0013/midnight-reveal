@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Gift, X, CheckCircle2 } from 'lucide-react';
 import GiftLetter from './gifts/GiftLetter';
-import GiftBirthdaySong from './gifts/GiftBirthdaySong';
+// import GiftBirthdaySong from './gifts/GiftBirthdaySong';
 import GiftInteractive from './gifts/GiftInteractive';
-import GiftVideo from './gifts/GiftVideo';
+// import GiftVideo from './gifts/GiftVideo';
 import PageContainer from './PageContainer';
 
 /**
@@ -22,13 +22,13 @@ export default function GiftBoxes({ onProceed }) {
       icon: '💌',
       color: 'linear-gradient(135deg, #F5E3E7, #FAF8F5)',
     },
-    {
-      id: 2,
-      title: 'Birthday Song',
-      subtitle: 'Upload Your Song',
-      icon: '🎵',
-      color: 'linear-gradient(135deg, #FFF4D2, #FCEABB)',
-    },
+    // {
+    //   id: 2,
+    //   title: 'Birthday Song',
+    //   subtitle: 'Upload Your Song',
+    //   icon: '🎵',
+    //   color: 'linear-gradient(135deg, #FFF4D2, #FCEABB)',
+    // },
     {
       id: 4,
       title: 'Interactive Hub',
@@ -36,13 +36,13 @@ export default function GiftBoxes({ onProceed }) {
       icon: '🎮',
       color: 'linear-gradient(135deg, #E8BFCA, #E6DCF5)',
     },
-    {
-      id: 5,
-      title: 'Video Message',
-      subtitle: 'Play & Download',
-      icon: '🎬',
-      color: 'linear-gradient(135deg, #D4F0FB, #E8F7FF)',
-    },
+    // {
+    //   id: 5,
+    //   title: 'Video Message',
+    //   subtitle: 'Play & Download',
+    //   icon: '🎬',
+    //   color: 'linear-gradient(135deg, #D4F0FB, #E8F7FF)',
+    // },
   ];
 
   const handleOpenGift = (id) => {
@@ -195,7 +195,7 @@ export default function GiftBoxes({ onProceed }) {
         {/* Progress & CTA */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(10px, 2vh, 16px)' }}>
           <p style={{ fontSize: 'clamp(0.8rem, 1.8vh, 0.9rem)', color: 'var(--color-text-muted)', fontWeight: 600 }}>
-            Unwrapped: {openedGiftsSet.size} / 4 Gifts ✨
+            Unwrapped: {openedGiftsSet.size} / {giftItems.length} Gifts ✨
           </p>
 
           <button className="btn-luxe pulse-glow" onClick={onProceed} style={{ padding: 'clamp(10px, 1.8vh, 14px) clamp(24px, 4vw, 32px)', fontSize: 'clamp(0.8rem, 2vh, 0.88rem)' }}>
@@ -269,9 +269,9 @@ export default function GiftBoxes({ onProceed }) {
 
               {/* Render Selected Gift Component */}
               {openedGiftId === 1 && <GiftLetter />}
-              {openedGiftId === 2 && <GiftBirthdaySong />}
+              {/* {openedGiftId === 2 && <GiftBirthdaySong />} */}
               {openedGiftId === 4 && <GiftInteractive />}
-              {openedGiftId === 5 && <GiftVideo />}
+              {/* {openedGiftId === 5 && <GiftVideo />} */}
             </motion.div>
           </motion.div>
         )}

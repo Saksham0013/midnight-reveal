@@ -196,6 +196,19 @@ export default function PhotoGallery({ onProceed }) {
             Wait for all photos to complete... more surprises are waiting! ✨🎁
           </span>
         </div>
+        {SURPRISE_CONFIG.galleryLine && (
+          <p style={{
+            fontSize: 'clamp(0.82rem, 1.9vh, 1rem)',
+            fontWeight: 500,
+            fontStyle: 'italic',
+            color: '#F4E7B8',
+            letterSpacing: '0.4px',
+            textShadow: '0 2px 12px rgba(0, 0, 0, 0.7)',
+            padding: '0 16px',
+          }}>
+            {SURPRISE_CONFIG.galleryLine}
+          </p>
+        )}
       </motion.div>
 
       {/* ── Main Slideshow Area ── */}

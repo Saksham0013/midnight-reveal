@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import DoorOpenAnimation from './DoorOpenAnimation';
 import './LockScreen.css';
 
-/* ─── Target unlock date: 13 September 2026, 12:00 AM IST ─── */
-const UNLOCK_DATE = new Date('2026-09-13T00:00:00+05:30');
+/* ─── Target unlock date: 6 December 2026, 12:00 AM NPT (Nepal Time) ─── */
+const UNLOCK_DATE = new Date('2026-12-06T00:00:00+05:45');
 
 /* ─── Romantic / Flirty / Funny Hinglish Lines ─── */
 const HINGLISH_LINES = [
@@ -299,7 +299,7 @@ export default function CountdownLockScreen({ onUnlock }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
         >
-          Unlocks on <span className="ls-date-highlight">13 September 2026 · Midnight</span>
+          Unlocks on <span className="ls-date-highlight">06 December 2026 · Midnight (Nepal Time)</span>
         </motion.p>
 
         {/* Countdown Digits */}

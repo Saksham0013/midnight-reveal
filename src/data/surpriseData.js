@@ -1,14 +1,14 @@
 // Customizable Data File for Surprise Web App
 
 export const SURPRISE_CONFIG = {
-  // Target unlock date: 13 September 2026, 12:00 AM IST
-  unlockDate: "2026-09-13T00:00:00+05:30",
-  unlockDateDisplay: "13 September 2026 · Midnight",
+  // Target unlock date: 6 December 2026, 12:00 AM NPT (Nepal Time)
+  unlockDate: "2026-12-06T00:00:00+05:45",
+  unlockDateDisplay: "06 December 2026 · Midnight (Nepal Time)",
 
   // Passcode settings
-  passcode: "1309",
+  passcode: "0612",
   passcodeHint: "Hint: Try with your birthday date and month 🎂",
-  recipientName: "Priyanka",
+  recipientName: "Priyanshu",
   senderName: "Your Lover",
 
   // Background Music tracks (using high quality public royalty-free acoustic & ambient tracks)
@@ -34,7 +34,7 @@ export const SURPRISE_CONFIG = {
   letter: {
     title: "A Heartfelt Note for You ❤️",
     subtitle: "Note for you",
-    content: `Dear Priyanka,
+    content: `Dear Priyanshu,
 
 Happy Birthday to my little baby! ❤️ I hope this birthday brings lots of happiness, love, and beautiful moments into your life. You deserve all the happiness in the world.
 
@@ -77,30 +77,32 @@ Happy Birthday once again. Take care always. ❤️`
   //   }
   // ],
 
+  galleryLine: "Our Memorial Moments — Every Smile, Every Memory Forever ✨💕",
+
   gallery: [
     {
       id: 1,
-      url: "/photos/photo7.jpg",
+      url: "/photos/photo1.jpg",
     },
     {
       id: 2,
-      url: "/photos/photo8.jpg",
+      url: "/photos/photo2.jpg",
     },
     {
       id: 3,
-      url: "/photos/photo9.jpg",
+      url: "/photos/photo3.jpg",
     },
     {
       id: 4,
-      url: "/photos/photo10.jpg",
+      url: "/photos/photo4.jpg",
     },
     {
       id: 5,
-      url: "/photos/photo11.jpg",
+      url: "/photos/photo5.jpg",
     },
     {
       id: 6,
-      url: "/photos/photo12.jpg",
+      url: "/photos/photo6.jpg",
     },
   ],
 
@@ -151,7 +153,7 @@ Happy Birthday once again. Take care always. ❤️`
   certificate: {
     title: "Official Love Certificate",
     subtitle: "This certifies that",
-    awardee: "Priyanka",
+    awardee: "Priyanshu",
     reason: "is officially declared the Best Lover Forever, possessing unmatched kindness, maximum patience, and endless love.",
     issuedBy: "Your Lover",
     sealText: "OFFICIAL SEAL OF LOVE"
