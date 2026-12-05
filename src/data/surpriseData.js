@@ -1,12 +1,12 @@
 // Customizable Data File for Surprise Web App
 
 export const SURPRISE_CONFIG = {
-  // Target unlock date: 6 December 2026, 12:00 AM NPT (Nepal Time)
-  unlockDate: "2026-12-06T00:00:00+05:45",
-  unlockDateDisplay: "06 December 2026 · Midnight (Nepal Time)",
+  // Target unlock date: 7 December 2026, 12:00 AM NPT (Nepal Time)
+  unlockDate: "2026-12-07T00:00:00+05:45",
+  unlockDateDisplay: "07 December 2026 · Midnight (Nepal Time)",
 
   // Passcode settings
-  passcode: "0612",
+  passcode: "0712",
   passcodeHint: "Hint: Try with your birthday date and month 🎂",
   recipientName: "Priyanshu",
   senderName: "Your Lover",
